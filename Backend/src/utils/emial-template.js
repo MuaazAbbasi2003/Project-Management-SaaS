@@ -1,3 +1,5 @@
+import generateVerificationUrl from "./verification-url.js";
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -6,8 +8,9 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
-const generateVerificationEmail = ({ fullName, verificationUrl }) => {
+const generateVerificationEmail = ({ fullName, token }) => {
   const greeting = fullName ? `Welcome, ${escapeHtml(fullName)}!` : "Welcome!";
+  const url = generateVerificationUrl(token);
 
   return `<body style="margin:0; padding:16px; font-family:'Segoe UI', Arial, sans-serif; background:#ffffff;">
 
@@ -27,7 +30,7 @@ const generateVerificationEmail = ({ fullName, verificationUrl }) => {
         ${greeting} We're excited to have you on board. Please verify your email address to get started.
       </p>
 
-      <a href="${verificationUrl}" style="display:block; background:#2563eb; color:#ffffff; text-align:center; text-decoration:none; font-weight:bold; font-size:18px; padding:18px; border-radius:14px;">
+      <a href="${url}" style="display:block; background:#2563eb; color:#ffffff; text-align:center; text-decoration:none; font-weight:bold; font-size:18px; padding:18px; border-radius:14px;">
         Verify my email address
       </a>
 
