@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { email, z } from "zod";
 
 export const registerSchema = z
   .object({
@@ -29,5 +29,16 @@ export const registerSchema = z
       .toLowerCase()
       .min(3, "Username must be at least 3 characters")
       .max(30, "Username cannot exceed 30 characters"),
+  })
+  .strict();
+
+export const resendVerificationSchema = z
+  .object({
+    email: z
+      .string()
+      .trim()
+      .min(1, "Email is required")
+      .toLowerCase()
+      .email("Please provide a valid email address"),
   })
   .strict();
